@@ -1,0 +1,661 @@
+- id: '1730919144686'
+  alias: Включення світла в с/в
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - sensor.presenswc_state
+    to: move
+  conditions:
+  - condition: numeric_state
+    entity_id: sensor.presenswc_illuminance
+    below: 45
+  - condition: time
+    after: 06:00:00
+    before: '23:00:00'
+  actions:
+  - type: turn_on
+    device_id: ae4c5ff367ac8c29dfad6942ea49b32d
+    entity_id: 2d7d2b25a59b96c7ab24342674b8326e
+    domain: switch
+  - action: light.turn_on
+    metadata: {}
+    data:
+      kelvin: 2783
+      brightness_pct: 100
+    target:
+      device_id:
+      - 9b49bfbc8fe3a64c11af6d1ca2168a84
+      - 0e1dd689f09c05d49fc641f502c46800
+  mode: single
+- id: '1730919260247'
+  alias: Вимкнення світла в с/в
+  description: ''
+  triggers:
+  - type: not_present
+    device_id: cd51ec6fcd2c1badb4176ea2f0c4028b
+    entity_id: 6d9fd5d1a00669f9d7ef0d8ac8157760
+    domain: binary_sensor
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      area_id: batheroom
+  mode: single
+- id: '1731262993846'
+  alias: Колонки кухня увімкнення
+  description: ''
+  triggers:
+  - type: turned_on
+    device_id: 6ff51d62ae3796cfb5cf08ba0823206e
+    entity_id: 6ef67452779ab1102d5f827cc3e3fb8b
+    domain: remote
+    trigger: device
+  conditions: []
+  actions:
+  - type: turn_on
+    device_id: 02762d0284326286435c1a65a2a364c6
+    entity_id: 2870a00164a319d99aa61737f0deefa4
+    domain: switch
+  mode: single
+- id: '1731263139211'
+  alias: Колонки кухня вимкнути
+  description: ''
+  triggers:
+  - type: turned_off
+    device_id: 6ff51d62ae3796cfb5cf08ba0823206e
+    entity_id: 6ef67452779ab1102d5f827cc3e3fb8b
+    domain: remote
+    trigger: device
+  conditions: []
+  actions:
+  - type: turn_off
+    device_id: 02762d0284326286435c1a65a2a364c6
+    entity_id: 2870a00164a319d99aa61737f0deefa4
+    domain: switch
+  mode: single
+- id: '1731264403258'
+  alias: Дитяча вимкнення світла 22.00
+  description: ''
+  triggers:
+  - trigger: time
+    at: '22:00:00'
+  conditions: []
+  actions:
+  - type: turn_off
+    device_id: 49c490d3fcbc1de12f287f43ed733a23
+    entity_id: f911ff4c8b76984abc7acfdbbccf5585
+    domain: switch
+  - action: media_player.volume_set
+    metadata: {}
+    data:
+      volume_level: 0.4
+    target:
+      device_id: a030c32078a3d373ba3817de6bad4178
+  - action: media_player.play_media
+    target:
+      entity_id: media_player.toilet_speaker
+    data:
+      media_content_id: media-source://tts/tts.piper?message=%D0%9D%D0%B0%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D1%96%D1%87.%0A%D0%A7%D0%B0%D1%81+%D1%81%D0%BF%D0%B0%D1%82%D0%B8.&language=uk_UA&voice=uk_UA-lada-x_low
+      media_content_type: provider
+    metadata:
+      title: 'Надобраніч.
+
+        Час спати.'
+      thumbnail: https://brands.home-assistant.io/_/tts/logo.png
+      media_class: app
+      children_media_class:
+      navigateIds:
+      - {}
+      - media_content_type: app
+        media_content_id: media-source://tts
+      - media_content_type: provider
+        media_content_id: media-source://tts/tts.piper?message=%D0%9D%D0%B0%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D1%96%D1%87.%0A%D0%A7%D0%B0%D1%81+%D1%81%D0%BF%D0%B0%D1%82%D0%B8.&language=uk_UA&voice=uk_UA-lada-x_low
+  mode: single
+- id: '1733156697283'
+  alias: Включення світла при відкривання дверей
+  description: ''
+  triggers:
+  - type: opened
+    device_id: 3c78866ffc1de75a5f7b73e3c4efcdd5
+    entity_id: 9dc1996bf106141444e9f0abe562b45d
+    domain: binary_sensor
+    trigger: device
+  conditions:
+  - condition: zone
+    entity_id: device_tracker.motorola_edge_60_pro
+    zone: zone.home
+  actions:
+  - type: turn_on
+    device_id: 175c0c9cca245165fbf318a796fddb31
+    entity_id: 19ff2c7bdf9bb3381086504c06eab345
+    domain: light
+  mode: single
+- id: '1733698264143'
+  alias: Включення світла за станом струму АКБ
+  description: Включати/вимикати світло залежно від струму зарядки АКБ +сповіщення
+  triggers:
+  - entity_id:
+    - sensor.battery1_current
+    below: -3
+    trigger: numeric_state
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 5
+  - entity_id:
+    - sensor.battery1_current
+    above: 15
+    trigger: numeric_state
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 5
+  conditions: []
+  actions:
+  - choose:
+    - conditions:
+      - condition: numeric_state
+        entity_id: sensor.battery1_current
+        below: -3
+      sequence:
+      - target:
+          entity_id: light.lightout
+        action: light.turn_on
+        data: {}
+      - action: notify.notify
+        data:
+          title: Електроживлення
+          message: Централізоване електропостачання вимкнено
+      - action: climate.turn_off
+        metadata: {}
+        target:
+          entity_id: climate.obigrivach_ditiacha
+        data: {}
+    - conditions:
+      - condition: numeric_state
+        entity_id: sensor.battery1_current
+        above: 20
+      sequence:
+      - target:
+          entity_id: light.lightout
+        action: light.turn_off
+        data: {}
+      - action: notify.notify
+        data:
+          title: Електроживлення
+          message: Централізоване електропостачання увімкнено
+      - action: climate.turn_on
+        metadata: {}
+        target:
+          entity_id: climate.obigrivach_ditiacha
+        data: {}
+  mode: single
+- id: '1733910729496'
+  alias: Кухня увімкн. Світла за присутністю
+  description: Включення світла за датчиком освітленості, якщо є присутність у певний
+    час
+  triggers:
+  - entity_id:
+    - binary_sensor.prckitchen_presence
+    to: 'on'
+    trigger: state
+    from:
+  conditions:
+  - condition: numeric_state
+    entity_id: sensor.prckitchen_illuminance
+    below: 20
+  - condition: time
+    after: 06:00:00
+    before: '23:50:00'
+  actions:
+  - action: light.turn_on
+    data: {}
+    target:
+      entity_id: light.lightkitchen_l2
+  mode: single
+- id: '1733911343476'
+  alias: Кухня Вимк. світла без присутності
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.prckitchen_presence
+    trigger: state
+    from: 'on'
+    to: 'off'
+  conditions:
+  - condition: or
+    conditions:
+    - condition: device
+      type: is_on
+      device_id: d3da0a07a104c54c1a63e76460f81638
+      entity_id: 94ebadb33c102cec91996000470a093e
+      domain: light
+    - condition: device
+      type: is_on
+      device_id: d3da0a07a104c54c1a63e76460f81638
+      entity_id: 3cc1da630b5f92b88409018ecf878179
+      domain: switch
+  actions:
+  - action: light.turn_off
+    data: {}
+    target:
+      device_id: d3da0a07a104c54c1a63e76460f81638
+  mode: single
+- id: '1733954893688'
+  alias: Підсвітка кухня ніч вкл.
+  description: Включення світла за датчиком освітленості, якщо є присутність у нічний
+    час
+  triggers:
+  - entity_id:
+    - binary_sensor.prckitchen_presence
+    to: 'on'
+    trigger: state
+    from: 'off'
+  conditions:
+  - condition: time
+    after: '23:50:00'
+    before: sensor.sun_next_dawn
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
+  actions:
+  - type: turn_on
+    device_id: 84c0ae3d79613f9a6f36ce0a4a4f606b
+    entity_id: a5d170a64581d57ff4f1ccee2a2b99c0
+    domain: light
+    brightness_pct: 35
+  mode: single
+- id: '1733957541926'
+  alias: Підсвітка кухня ніч вимкнення
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.prckitchen_presence
+    to: 'off'
+    trigger: state
+    from: 'on'
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 10
+  conditions:
+  - condition: time
+    after: '22:00:00'
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
+    before: sensor.sun_next_rising
+  actions:
+  - action: light.turn_off
+    data:
+      transition: 5
+    target:
+      device_id:
+      - 84c0ae3d79613f9a6f36ce0a4a4f606b
+      - 9faf1e8295a212f9bc046af98b6cf0b5
+  mode: single
+- id: '1734825679247'
+  alias: Включення підсвітки хол
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - switch.lighthall_l2
+    from: 'off'
+    to: 'on'
+  - trigger: state
+    entity_id:
+    - switch.lighthall_l2
+    from: 'on'
+    to: 'off'
+  conditions: []
+  actions:
+  - type: toggle
+    device_id: 175c0c9cca245165fbf318a796fddb31
+    entity_id: 19ff2c7bdf9bb3381086504c06eab345
+    domain: light
+  mode: single
+- id: '1736290472781'
+  alias: Вимкнення світла й медіа Жовта кнопка
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: 88a216d55d5985f39c848e7d90e4b2f5
+    type: action
+    subtype: hold
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.turn_off
+    metadata: {}
+    data: {}
+    target:
+      area_id:
+      - baby_room
+      - living_room
+      - batheroom
+      - kitchen
+  - action: media_player.turn_off
+    metadata: {}
+    data: {}
+    target:
+      device_id:
+      - d6f8a46996bab2f5cbbbfc6f9c51d652
+      - f9d9372a7ffe0a86022c1be174459f40
+      - 174f3100df81de4d81df227bd1b6464f
+  mode: single
+- id: '1737349201745'
+  alias: Вимкнення. підсвітки вдень
+  description: ''
+  triggers:
+  - entity_id:
+    - binary_sensor.prckitchen_presence
+    to: 'off'
+    trigger: state
+    from: 'on'
+    for:
+      hours: 0
+      minutes: 0
+      seconds: 30
+  conditions:
+  - condition: time
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
+    before: '22:00:00'
+    after: sensor.sun_next_rising
+  actions:
+  - action: light.turn_off
+    data:
+      transition: 5
+    target:
+      device_id:
+      - 84c0ae3d79613f9a6f36ce0a4a4f606b
+      - 9faf1e8295a212f9bc046af98b6cf0b5
+  mode: single
+- id: '1737401906390'
+  alias: Кнопка світло дитяча
+  description: ''
+  triggers:
+  - domain: mqtt
+    device_id: 88a216d55d5985f39c848e7d90e4b2f5
+    type: action
+    subtype: single
+    trigger: device
+  conditions: []
+  actions:
+  - action: light.toggle
+    metadata: {}
+    data: {}
+    target:
+      device_id: 49c490d3fcbc1de12f287f43ed733a23
+  mode: single
+- id: '1741379295750'
+  alias: Включення підсвітки
+  description: ''
+  triggers:
+  - trigger: state
+    entity_id:
+    - sensor.presenswc_state
+    to: move
+  conditions:
+  - condition: numeric_state
+    entity_id: sensor.presenswc_illuminance
+    below: 20
+  - condition: time
+    after: '23:00:00'
+    before: sensor.sun_next_rising
+    weekday:
+    - mon
+    - tue
+    - wed
+    - thu
+    - fri
+    - sat
+    - sun
+  actions:
+  - type: turn_on
+    device_id: a22d63b44ef9fff7d9c04c6f4e9cc9b6
+    entity_id: 093a387892ea62de27ce2a281e90b0c2
+    domain: light
+    brightness_pct: 5
+  mode: single
+- id: wc_fan_after_visit
+  alias: Витяжка с/в після відвідування
+  description: Вмикає витяжку на 15 хв коли виходиш з туалету
+  triggers:
+  - entity_id: binary_sensor.doorewc_contact
+    from: 'off'
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: binary_sensor.presenswc_presence
+      state: 'on'
+    - condition: template
+      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds()
+        < 30 }}
+
+        '
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: switch.sonoff_100103001c
+        state: 'on'
+      sequence:
+      - target:
+          entity_id: timer.wc_fan
+        action: timer.cancel
+      - target:
+          entity_id: timer.wc_fan
+        data:
+          duration: 00:15:00
+        action: timer.start
+    default:
+    - target:
+        entity_id: switch.sonoff_100103001c
+      action: switch.turn_on
+    - target:
+        entity_id: timer.wc_fan
+      data:
+        duration: 00:15:00
+      action: timer.start
+  mode: single
+- id: wc_fan_after_visit
+  alias: Витяжка с/в після відвідування
+  description: Вмикає витяжку на 15 хв коли виходиш з туалету
+  triggers:
+  - entity_id: binary_sensor.doorewc_contact
+    from: 'off'
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: binary_sensor.presenswc_presence
+      state: 'on'
+    - condition: template
+      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds()
+        < 30 }}
+
+        '
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: switch.sonoff_100103001c
+        state: 'on'
+      sequence:
+      - target:
+          entity_id: timer.wc_fan
+        action: timer.cancel
+      - target:
+          entity_id: timer.wc_fan
+        data:
+          duration: 00:15:00
+        action: timer.start
+    default:
+    - target:
+        entity_id: switch.sonoff_100103001c
+      action: switch.turn_on
+    - target:
+        entity_id: timer.wc_fan
+      data:
+        duration: 00:15:00
+      action: timer.start
+  mode: single
+- id: wc_fan_after_visit
+  alias: Витяжка с/в після відвідування
+  description: Вмикає витяжку на 15 хв коли виходиш з туалету
+  triggers:
+  - entity_id: binary_sensor.doorewc_contact
+    from: 'off'
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: binary_sensor.presenswc_presence
+      state: 'on'
+    - condition: template
+      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds()
+        < 30 }}
+
+        '
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: switch.sonoff_100103001c
+        state: 'on'
+      sequence:
+      - target:
+          entity_id: timer.wc_fan
+        action: timer.cancel
+      - target:
+          entity_id: timer.wc_fan
+        data:
+          duration: 00:15:00
+        action: timer.start
+    default:
+    - target:
+        entity_id: switch.sonoff_100103001c
+      action: switch.turn_on
+    - target:
+        entity_id: timer.wc_fan
+      data:
+        duration: 00:15:00
+      action: timer.start
+  mode: single
+- id: wc_fan_after_visit
+  alias: Витяжка с/в після відвідування
+  description: Вмикає витяжку на 15 хв коли виходиш з туалету
+  triggers:
+  - entity_id: binary_sensor.doorewc_contact
+    from: 'off'
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: binary_sensor.presenswc_presence
+      state: 'on'
+    - condition: template
+      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds()
+        < 30 }}
+
+        '
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: switch.sonoff_100103001c
+        state: 'on'
+      sequence:
+      - target:
+          entity_id: timer.wc_fan
+        action: timer.cancel
+      - target:
+          entity_id: timer.wc_fan
+        data:
+          duration: 00:15:00
+        action: timer.start
+    default:
+    - target:
+        entity_id: switch.sonoff_100103001c
+      action: switch.turn_on
+    - target:
+        entity_id: timer.wc_fan
+      data:
+        duration: 00:15:00
+      action: timer.start
+  mode: single
+- id: wc_fan_after_visit
+  alias: Витяжка с/в після відвідування
+  description: Вмикає витяжку на 15 хв коли виходиш з туалету
+  triggers:
+  - entity_id: binary_sensor.doorewc_contact
+    from: 'off'
+    to: 'on'
+    trigger: state
+  conditions:
+  - condition: or
+    conditions:
+    - condition: state
+      entity_id: binary_sensor.presenswc_presence
+      state: 'on'
+    - condition: template
+      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds()
+        < 30 }}
+
+        '
+  actions:
+  - choose:
+    - conditions:
+      - condition: state
+        entity_id: switch.sonoff_100103001c
+        state: 'on'
+      sequence:
+      - target:
+          entity_id: timer.wc_fan
+        action: timer.cancel
+      - target:
+          entity_id: timer.wc_fan
+        data:
+          duration: 00:15:00
+        action: timer.start
+    default:
+    - target:
+        entity_id: switch.sonoff_100103001c
+      action: switch.turn_on
+    - target:
+        entity_id: timer.wc_fan
+      data:
+        duration: 00:15:00
+      action: timer.start
+  mode: single

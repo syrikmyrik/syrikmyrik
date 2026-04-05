@@ -1,0 +1,16 @@
+boilreroff:
+  alias: BoilrerOff
+  sequence:
+  - device_id: dff7c258a29320f70b7e199d4fba5d91
+    domain: climate
+    entity_id: 8b2dfab2c785cb1f6e9cb49a1e55242f
+    type: set_hvac_mode
+    metadata:
+      secondary: false
+    hvac_mode: 'off'
+  - action: climate.turn_off
+    metadata: {}
+    data: {}
+    target:
+      device_id: dff7c258a29320f70b7e199d4fba5d91
+  description: ''

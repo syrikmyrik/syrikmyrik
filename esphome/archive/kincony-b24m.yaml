@@ -1,0 +1,32 @@
+esphome:
+  name: kincony-b24m
+  friendly_name: kincony-b24m
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+
+# Enable logging
+logger:
+
+# Enable Home Assistant API
+api:
+  encryption:
+    key: "WXUsxWCq9LMrTL6FjaRZu7+0EzN+vHTfqNMHz9Fg1DU="
+
+ota:
+  - platform: esphome
+    password: "97b68cdfcedbe9272dfbb9e08b3103f7"
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+  # Enable fallback hotspot (captive portal) in case wifi connection fails
+  ap:
+    ssid: "Kincony-B24M Fallback Hotspot"
+    password: "suNnbOcVoer6"
+
+captive_portal:
+    

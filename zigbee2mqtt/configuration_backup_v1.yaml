@@ -1,0 +1,87 @@
+homeassistant: true
+advanced:
+  network_key:
+    - 11
+    - 88
+    - 76
+    - 78
+    - 117
+    - 126
+    - 138
+    - 34
+    - 73
+    - 20
+    - 186
+    - 176
+    - 133
+    - 111
+    - 92
+    - 103
+  pan_id: 36278
+  ext_pan_id:
+    - 192
+    - 235
+    - 60
+    - 98
+    - 194
+    - 31
+    - 110
+    - 109
+  homeassistant_legacy_entity_attributes: false
+  legacy_api: false
+  legacy_availability_payload: false
+  transmit_power: 20
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://core-mosquitto:1883
+  user: addons
+  password: eeg1wee9xai6GeeB1kahmeeNgohg6Aiz9DeiZeuk2aweu2buchoh1eePhoo8shae
+  keepalive: 60
+  reject_unauthorized: true
+  version: 4
+serial:
+  port: /dev/ttyUSB0
+  adapter: ember
+frontend:
+  port: 8099
+device_options:
+  legacy: false
+devices:
+  '0xa4c13814ae926dbe':
+    friendly_name: LightWC
+  '0xa4c1380a20085d40':
+    friendly_name: LightKitchen
+  '0xa4c138b2f2610a75':
+    friendly_name: LightHall
+  '0xa4c1382743a80cdc':
+    friendly_name: PresensWC
+  '0xa4c1383e363f0b4e':
+    friendly_name: TemHuWC
+  '0xa4c13833fa12f466':
+    friendly_name: DooreWC
+  '0xa4c138d6dcc3dbd9':
+    friendly_name: DooreEnter
+  '0xa4c1388889497d46':
+    friendly_name: USBswitch
+  '0xa4c138c7c6c7f23c':
+    friendly_name: TemtHumHall
+  '0x00124b0023b4b195':
+    friendly_name: 'Repeater '
+  '0x70b3d52b600bf90e':
+    friendly_name: LampBRdesk
+  '0xa4c1380e2c4cac6a':
+    friendly_name: Night light hall
+  '0xa4c13844d77b2511':
+    friendly_name: Fan kitchen
+  '0xa4c1380bc4f9f19a':
+    friendly_name: Elow bottom
+  '0xa4c138697945f029':
+    friendly_name: LedLineKitchen
+  '0xa4c1382f2bdb7076':
+    friendly_name: PrcKitchen
+    illuminance_lux_calibration: ''
+  '0x001e5e090905ddfc':
+    friendly_name: '0x001e5e090905ddfc'
+  '0xa4c138925841562b':
+    friendly_name: LedLightKitchen2
+blocklist: []

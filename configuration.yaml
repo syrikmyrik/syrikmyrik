@@ -1,0 +1,71 @@
+
+homeassistant:
+  packages: !include_dir_merge_named includes/packages
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+climate: !include includes/climate/climate.yaml
+
+zha:
+  custom_quirks_path: /config/custom_zha_quirks/
+  
+
+sensor:
+  - platform: integration
+    name: "Спожита енергія"
+    source: sensor.lichilnik_power
+    method: trapezoidal  # Найточніший метод для змінних значень
+    unit_prefix: k       # Перевести вати в кіловати (кВт·год)
+    round: 2             # Округлення до 2 знаків
+    unit_time: h         # Одиниця часу для інтеграції (години)
+    # Додатковий захист від "unknown":
+   
+  - platform: integration
+    name: "Спожита бойлером"
+    source: sensor.boiler_power
+    method: trapezoidal
+    unit_prefix: k
+    round: 2
+    unit_time: h
+    
+tuya_smart_ir_ac:
+  access_id: "dxn5kay4xthqyrwh9d34"
+  access_secret: "fcd8e718304a41fbb49ab433154fbe45"
+  country: "EU"
+
+template:
+  - sensor:
+      - name: "Статус Батареї"
+        unique_id: battery_status_icon
+        state: >
+          {% set power = states('sensor.battery1_power') | float(0) %}
+          {% if power > 0 %}
+            Заряджається
+          {% elif power < 0 %}
+            Розряджається
+          {% else %}
+            Заряджена
+          {% endif %}
+        icon: >
+          {% set power = states('sensor.battery1_power') | float(0) %}
+          {% if power > 0 %}
+            mdi:battery-charging
+          {% elif power < 0 %}
+            mdi:battery-arrow-down
+          {% else %}
+            mdi:battery-check
+          {% endif %}
+          
+timer:
+  wc_fan:
+    name: "Таймер витяжки с/в"
+    duration: "00:15:00"
+    icon: mdi:fan-clock

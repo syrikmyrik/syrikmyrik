@@ -1,0 +1,270 @@
+{
+    "1": {
+        "color_mode": "color_temp",
+        "color": {
+            "x": 0.4534,
+            "y": 0.409,
+            "hue": 33,
+            "saturation": 80,
+            "h": 33,
+            "s": 80
+        },
+        "color_temp": 359,
+        "brightness": 13,
+        "state": "OFF"
+    },
+    "2": {
+        "state": "ON",
+        "brightness": 157,
+        "color_mode": "xy",
+        "color": {
+            "x": 0.453,
+            "y": 0.374
+        }
+    },
+    "0xa4c13814ae926dbe": {
+        "state": "OFF",
+        "countdown": 0,
+        "power_on_behavior": "previous",
+        "switch_type": "momentary",
+        "linkquality": 144
+    },
+    "0xa4c1380a20085d40": {
+        "state_l1": "OFF",
+        "power_on_behavior_l1": "off",
+        "switch_type": "momentary",
+        "state_l2": "OFF",
+        "linkquality": 192,
+        "power_on_behavior": "off",
+        "countdown_l2": 0,
+        "countdown_l1": 0
+    },
+    "0xa4c1382743a80cdc": {
+        "state": "none",
+        "occupancy": false,
+        "distance": 0,
+        "motion_sensitivity": 3,
+        "occupancy_sensitivity": 4,
+        "max_range": 2.5,
+        "occupancy_timeout": 3,
+        "linkquality": 172,
+        "illuminance": 67,
+        "presence": false,
+        "presence_sensitivity": 4,
+        "presence_timeout": 3
+    },
+    "0xa4c1383e363f0b4e": {
+        "voltage": 2500,
+        "battery": 87,
+        "temperature": 19.97,
+        "humidity": 81.43,
+        "linkquality": 160
+    },
+    "0xa4c13833fa12f466": {
+        "voltage": 2500,
+        "battery": 87,
+        "contact": false,
+        "tamper": false,
+        "battery_low": false,
+        "linkquality": 152
+    },
+    "0xa4c138d6dcc3dbd9": {
+        "voltage": 2700,
+        "battery": 98,
+        "contact": true,
+        "tamper": false,
+        "battery_low": false,
+        "linkquality": 180
+    },
+    "0xa4c1388889497d46": {
+        "state_l1": "ON",
+        "state_l2": "OFF",
+        "inching_control_set": {
+            "inching_control_1": "DISABLE",
+            "inching_time_1": 0,
+            "inching_control_2": "DISABLE",
+            "inching_time_2": 0
+        },
+        "countdown_l1": 0,
+        "switch_type": "momentary",
+        "countdown_l2": 0,
+        "linkquality": 180,
+        "backlight_mode": "ON"
+    },
+    "0xa4c138c7c6c7f23c": {
+        "voltage": 2900,
+        "battery": 100,
+        "temperature": 19.88,
+        "humidity": 74.25,
+        "linkquality": 208
+    },
+    "0x00124b0023b4b195": {
+        "state": "OFF",
+        "linkquality": 152
+    },
+    "0x70b3d52b600bf90e": {
+        "state": "ON",
+        "power": 0,
+        "current": 0.02,
+        "voltage": 222,
+        "energy": 154.06,
+        "power_outage_memory": "on",
+        "linkquality": 128,
+        "child_lock": "LOCK",
+        "indicator_mode": "off/on"
+    },
+    "0xa4c1380e2c4cac6a": {
+        "state": "OFF",
+        "countdown": 0,
+        "power_on_behavior": "off",
+        "switch_type": "toggle",
+        "linkquality": 172,
+        "power_outage_memory": "off"
+    },
+    "0xa4c13844d77b2511": {
+        "state": "OFF",
+        "countdown": 0,
+        "power_on_behavior": "off",
+        "switch_type": "toggle",
+        "linkquality": 168,
+        "power_outage_memory": "off"
+    },
+    "0xa4c1380bc4f9f19a": {
+        "battery": 1,
+        "voltage": 2500,
+        "linkquality": 72
+    },
+    "0xa4c138697945f029": {
+        "brightness": 157,
+        "state": "ON",
+        "color_mode": "xy",
+        "color": {
+            "x": 0.453,
+            "y": 0.374,
+            "hue": 293,
+            "h": 293
+        },
+        "linkquality": 156,
+        "do_not_disturb": false
+    },
+    "0xa4c1382f2bdb7076": {
+        "target_distance": 1.52,
+        "radar_sensitivity": 2,
+        "minimum_range": 0,
+        "maximum_range": 4.2,
+        "presence": true,
+        "detection_delay": 0,
+        "fading_time": 60,
+        "linkquality": 188,
+        "illuminance": 164
+    },
+    "0xa4c138925841562b": {
+        "color_mode": "xy",
+        "color": {
+            "x": 0.453,
+            "y": 0.374
+        },
+        "state": "ON",
+        "linkquality": 204,
+        "brightness": 157,
+        "do_not_disturb": false
+    },
+    "0xa4c1385d3004c800": {
+        "battery": 100,
+        "voltage": 2900,
+        "occupancy": false,
+        "battery_low": false,
+        "keep_time": 120,
+        "sensitivity": "low",
+        "tamper": false,
+        "linkquality": 168
+    },
+    "0xa4c1388da75d2565": {
+        "occupancy": false,
+        "battery_low": false,
+        "keep_time": 30,
+        "sensitivity": "medium",
+        "battery": 1,
+        "voltage": 2500,
+        "tamper": false,
+        "linkquality": 152
+    },
+    "0xa4c138b2f2610a75": {
+        "state_l1": "ON",
+        "state_l2": "ON",
+        "power_on_behavior_l1": "previous",
+        "switch_type": "momentary",
+        "linkquality": 204,
+        "countdown_l1": 0,
+        "countdown_l2": 0
+    },
+    "0xb40ecfd1cdec0000": {
+        "state": "OFF",
+        "color_mode": "color_temp",
+        "brightness": 13,
+        "color": {
+            "saturation": 80,
+            "hue": 33,
+            "h": 33,
+            "s": 80,
+            "x": 0.4534,
+            "y": 0.409
+        },
+        "color_temp": 359,
+        "linkquality": 20
+    },
+    "0xb40ecfd2b6990000": {
+        "state": "OFF",
+        "color": {
+            "hue": 33,
+            "saturation": 80,
+            "h": 33,
+            "s": 80,
+            "x": 0.4534,
+            "y": 0.409
+        },
+        "color_mode": "color_temp",
+        "brightness": 13,
+        "color_temp": 359,
+        "linkquality": 92
+    },
+    "0x70b3d52b601202f6": {
+        "state": "ON",
+        "power": 4,
+        "current": 0.24,
+        "voltage": 222,
+        "energy": 586,
+        "linkquality": 128,
+        "child_lock": "UNLOCK",
+        "power_outage_memory": "restore",
+        "indicator_mode": "off/on"
+    },
+    "0x94ec32fffeb11fbf": {
+        "learned_ir_code": "BX4jpxE8AuATAQGaBuAVA8ABQCeAAQFgAuABC4ABwA9AB0ADQAELmgY8ApoGPAKaBjwC",
+        "linkquality": 192
+    },
+    "0x70b3d52b601a79bd": {
+        "state": "OFF",
+        "countdown": 0,
+        "power": 0,
+        "current": 0,
+        "voltage": 223,
+        "energy": 298.43,
+        "linkquality": 72
+    },
+    "0xa4c138fa4fbcb529": {
+        "presence": false,
+        "motion_detection_sensitivity": 4,
+        "battery": 100,
+        "fading_time": 30,
+        "illuminance_interval": 720,
+        "illuminance": 623,
+        "temperature": 22.9,
+        "humidity": 69,
+        "indicator": "OFF",
+        "temperature_calibration": 2,
+        "humidity_calibration": 0,
+        "temperature_unit": "celsius",
+        "linkquality": 168
+    }
+}

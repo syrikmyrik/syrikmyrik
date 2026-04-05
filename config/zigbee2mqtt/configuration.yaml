@@ -1,0 +1,22 @@
+mqtt:
+  server: mqtt://core-mosquitto:1883
+  base_topic: zigbee2mqtt_1
+  version: 5
+# Serial settings
+serial:
+  # Location of SLZB-06
+  port: /dev/ttyUSB0
+  # Disable green led?
+  #disable_led: false
+# Set output power to max 20
+advanced:
+  transmit_power: 20
+  channel: 11
+  pan_id: GENERATE
+  network_key: GENERATE
+  availability_blocklist: []
+  availability_passlist: []
+  last_seen: ISO_8601
+  log_level: info
+homeassistant: true
+permit_join: false
