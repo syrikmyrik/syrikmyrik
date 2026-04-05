@@ -363,7 +363,7 @@
   description: ''
   triggers:
   - entity_id:
-    - binary_sensor.prckitchen_presence
+    - binary_ensor.prckitchen_presence
     to: 'off'
     trigger: state
     from: 'on'
@@ -471,31 +471,52 @@
           duration: 00:15:00
         action: timer.start
     default:
-    - target:
+    - if:
+      - condition: state
+        entity_id: humidifier.vytiazhka_vitiazhka_s_v
+        state: 'on'
+      then:
+      - action: input_boolean.turn_on
+        target:
+          entity_id: input_boolean.wc_hygrostat_was_on
+      - action: humidifier.turn_off
+        target:
+          entity_id: humidifier.vytiazhka_vitiazhka_s_v
+      else:
+      - action: input_boolean.turn_off
+        target:
+          entity_id: input_boolean.wc_hygrostat_was_on
+    - action: switch.turn_on
+      target:
         entity_id: switch.sonoff_100103001c
-      action: switch.turn_on
-    - target:
+    - action: timer.start
+      target:
         entity_id: timer.wc_fan
       data:
         duration: 00:15:00
-      action: timer.start
   mode: single
 - id: wc_fan_timer_end
   alias: Витяжка с/в вимкнення після таймера
-  description: Вимикає витяжку після 15 хв, якщо гігростат не утримує її увімкненою
+  description: Вимикає витяжку після 15 хв та відновлює стан гігростата
   triggers:
   - trigger: event
     event_type: timer.finished
     event_data:
       entity_id: timer.wc_fan
-  conditions:
-  - condition: template
-    value_template: >
-      {{ states('humidifier.vytiazhka_vitiazhka_s_v') == 'off'
-         or state_attr('humidifier.vytiazhka_vitiazhka_s_v', 'current_humidity') | float(0)
-         < state_attr('humidifier.vytiazhka_vitiazhka_s_v', 'humidity') | float(100) }}
+  conditions: []
   actions:
-  - target:
+  - action: switch.turn_off
+    target:
       entity_id: switch.sonoff_100103001c
-    action: switch.turn_off
+  - if:
+    - condition: state
+      entity_id: input_boolean.wc_hygrostat_was_on
+      state: 'on'
+    then:
+    - action: humidifier.turn_on
+      target:
+        entity_id: humidifier.vytiazhka_vitiazhka_s_v
+    - action: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.wc_hygrostat_was_on
   mode: single
