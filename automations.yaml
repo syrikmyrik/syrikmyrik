@@ -441,7 +441,7 @@
   mode: single
 - id: wc_fan_after_visit
   alias: Витяжка с/в після відвідування
-  description: Вмикає витяжку на 15 хв коли виходиш з туалету
+  description: Вмикає витяжку на 15 хв після відвідування санвузлу
   triggers:
   - entity_id: binary_sensor.doorewc_contact
     from: 'off'
@@ -454,10 +454,7 @@
       entity_id: binary_sensor.presenswc_presence
       state: 'on'
     - condition: template
-      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds()
-        < 30 }}
-
-        '
+      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds() < 30 }}'
   actions:
   - choose:
     - conditions:
@@ -483,179 +480,22 @@
         duration: 00:15:00
       action: timer.start
   mode: single
-- id: wc_fan_after_visit
-  alias: Витяжка с/в після відвідування
-  description: Вмикає витяжку на 15 хв коли виходиш з туалету
+- id: wc_fan_timer_end
+  alias: Витяжка с/в вимкнення після таймера
+  description: Вимикає витяжку після 15 хв, якщо гігростат не утримує її увімкненою
   triggers:
-  - entity_id: binary_sensor.doorewc_contact
-    from: 'off'
-    to: 'on'
-    trigger: state
+  - trigger: event
+    event_type: timer.finished
+    event_data:
+      entity_id: timer.wc_fan
   conditions:
-  - condition: or
-    conditions:
-    - condition: state
-      entity_id: binary_sensor.presenswc_presence
-      state: 'on'
-    - condition: template
-      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds()
-        < 30 }}
-
-        '
+  - condition: template
+    value_template: >
+      {{ states('humidifier.vytiazhka_vitiazhka_s_v') == 'off'
+         or state_attr('humidifier.vytiazhka_vitiazhka_s_v', 'current_humidity') | float(0)
+         < state_attr('humidifier.vytiazhka_vitiazhka_s_v', 'humidity') | float(100) }}
   actions:
-  - choose:
-    - conditions:
-      - condition: state
-        entity_id: switch.sonoff_100103001c
-        state: 'on'
-      sequence:
-      - target:
-          entity_id: timer.wc_fan
-        action: timer.cancel
-      - target:
-          entity_id: timer.wc_fan
-        data:
-          duration: 00:15:00
-        action: timer.start
-    default:
-    - target:
-        entity_id: switch.sonoff_100103001c
-      action: switch.turn_on
-    - target:
-        entity_id: timer.wc_fan
-      data:
-        duration: 00:15:00
-      action: timer.start
-  mode: single
-- id: wc_fan_after_visit
-  alias: Витяжка с/в після відвідування
-  description: Вмикає витяжку на 15 хв коли виходиш з туалету
-  triggers:
-  - entity_id: binary_sensor.doorewc_contact
-    from: 'off'
-    to: 'on'
-    trigger: state
-  conditions:
-  - condition: or
-    conditions:
-    - condition: state
-      entity_id: binary_sensor.presenswc_presence
-      state: 'on'
-    - condition: template
-      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds()
-        < 30 }}
-
-        '
-  actions:
-  - choose:
-    - conditions:
-      - condition: state
-        entity_id: switch.sonoff_100103001c
-        state: 'on'
-      sequence:
-      - target:
-          entity_id: timer.wc_fan
-        action: timer.cancel
-      - target:
-          entity_id: timer.wc_fan
-        data:
-          duration: 00:15:00
-        action: timer.start
-    default:
-    - target:
-        entity_id: switch.sonoff_100103001c
-      action: switch.turn_on
-    - target:
-        entity_id: timer.wc_fan
-      data:
-        duration: 00:15:00
-      action: timer.start
-  mode: single
-- id: wc_fan_after_visit
-  alias: Витяжка с/в після відвідування
-  description: Вмикає витяжку на 15 хв коли виходиш з туалету
-  triggers:
-  - entity_id: binary_sensor.doorewc_contact
-    from: 'off'
-    to: 'on'
-    trigger: state
-  conditions:
-  - condition: or
-    conditions:
-    - condition: state
-      entity_id: binary_sensor.presenswc_presence
-      state: 'on'
-    - condition: template
-      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds()
-        < 30 }}
-
-        '
-  actions:
-  - choose:
-    - conditions:
-      - condition: state
-        entity_id: switch.sonoff_100103001c
-        state: 'on'
-      sequence:
-      - target:
-          entity_id: timer.wc_fan
-        action: timer.cancel
-      - target:
-          entity_id: timer.wc_fan
-        data:
-          duration: 00:15:00
-        action: timer.start
-    default:
-    - target:
-        entity_id: switch.sonoff_100103001c
-      action: switch.turn_on
-    - target:
-        entity_id: timer.wc_fan
-      data:
-        duration: 00:15:00
-      action: timer.start
-  mode: single
-- id: wc_fan_after_visit
-  alias: Витяжка с/в після відвідування
-  description: Вмикає витяжку на 15 хв коли виходиш з туалету
-  triggers:
-  - entity_id: binary_sensor.doorewc_contact
-    from: 'off'
-    to: 'on'
-    trigger: state
-  conditions:
-  - condition: or
-    conditions:
-    - condition: state
-      entity_id: binary_sensor.presenswc_presence
-      state: 'on'
-    - condition: template
-      value_template: '{{ (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds()
-        < 30 }}
-
-        '
-  actions:
-  - choose:
-    - conditions:
-      - condition: state
-        entity_id: switch.sonoff_100103001c
-        state: 'on'
-      sequence:
-      - target:
-          entity_id: timer.wc_fan
-        action: timer.cancel
-      - target:
-          entity_id: timer.wc_fan
-        data:
-          duration: 00:15:00
-        action: timer.start
-    default:
-    - target:
-        entity_id: switch.sonoff_100103001c
-      action: switch.turn_on
-    - target:
-        entity_id: timer.wc_fan
-      data:
-        duration: 00:15:00
-      action: timer.start
+  - target:
+      entity_id: switch.sonoff_100103001c
+    action: switch.turn_off
   mode: single
