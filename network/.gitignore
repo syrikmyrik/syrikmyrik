@@ -1,0 +1,4 @@
+secrets.local
+*.key
+wg_*.conf
+*_private*
