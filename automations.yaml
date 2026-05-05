@@ -118,7 +118,7 @@
 - id: '1733156697283'
   alias: Включення підсвітки хол при вході
   description: Вмикає підсвітку хол при відкритті вхідних дверей в темний час, якщо
-    нікого не було вдома 30 хв
+    нікого не було вдома 30 хв. Вимикає через 10 хв.
   triggers:
   - type: opened
     device_id: 3c78866ffc1de75a5f7b73e3c4efcdd5
@@ -145,7 +145,13 @@
     device_id: 175c0c9cca245165fbf318a796fddb31
     entity_id: 19ff2c7bdf9bb3381086504c06eab345
     domain: light
-  mode: single
+  - delay:
+      minutes: 10
+  - type: turn_off
+    device_id: 175c0c9cca245165fbf318a796fddb31
+    entity_id: 19ff2c7bdf9bb3381086504c06eab345
+    domain: light
+  mode: restart
 - id: '1733698264143'
   alias: Включення світла за станом струму АКБ
   description: Включати/вимикати світло залежно від струму зарядки АКБ +сповіщення
