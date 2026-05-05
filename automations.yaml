@@ -116,8 +116,9 @@
         media_content_id: media-source://tts/tts.piper?message=%D0%9D%D0%B0%D0%B4%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D1%96%D1%87.%0A%D0%A7%D0%B0%D1%81+%D1%81%D0%BF%D0%B0%D1%82%D0%B8.&language=uk_UA&voice=uk_UA-lada-x_low
   mode: single
 - id: '1733156697283'
-  alias: Включення світла при відкривання дверей
-  description: ''
+  alias: Включення підсвітки хол при вході
+  description: Вмикає підсвітку хол при відкритті вхідних дверей в темний час, якщо
+    нікого не було вдома 30 хв
   triggers:
   - type: opened
     device_id: 3c78866ffc1de75a5f7b73e3c4efcdd5
@@ -125,9 +126,20 @@
     domain: binary_sensor
     trigger: device
   conditions:
-  - condition: zone
-    entity_id: device_tracker.motorola_edge_60_pro
-    zone: zone.home
+  - condition: sun
+    after: sunset
+    after_offset: '-01:00:00'
+    before: sunrise
+  - condition: template
+    value_template: >
+      {{ states('binary_sensor.presenswc_presence') == 'off'
+         and (now() - states.binary_sensor.presenswc_presence.last_changed).total_seconds() > 1800
+         and states('binary_sensor.prckitchen_presence') == 'off'
+         and (now() - states.binary_sensor.prckitchen_presence.last_changed).total_seconds() > 1800
+         and states('binary_sensor.mddesk_occupancy') == 'off'
+         and (now() - states.binary_sensor.mddesk_occupancy.last_changed).total_seconds() > 1800
+         and states('binary_sensor.mdbabyroom_occupancy') == 'off'
+         and (now() - states.binary_sensor.mdbabyroom_occupancy.last_changed).total_seconds() > 1800 }}
   actions:
   - type: turn_on
     device_id: 175c0c9cca245165fbf318a796fddb31
@@ -363,7 +375,7 @@
   description: ''
   triggers:
   - entity_id:
-    - binary_ensor.prckitchen_presence
+    - binary_sensor.prckitchen_presence
     to: 'off'
     trigger: state
     from: 'on'
